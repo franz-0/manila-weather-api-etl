@@ -191,3 +191,13 @@ Logs go to the console and to `logs/etl_audit.log`. Error messages from the API 
 - Add tests for the transform step using a saved bronze JSON file.
 - Add a read-only database role for the dashboard.
 - Add an alert (email or chat message) when a run revises many values.
+
+## 👨‍💻 Author
+
+Francis Benitez
+
+GitHub: https://github.com/franz-0
+
+---------------------------------------------------------------------
+
+⭐ If you found this project helpful, consider giving it a star!
