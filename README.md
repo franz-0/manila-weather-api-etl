@@ -1,6 +1,6 @@
 # Weather API ETL
 
-An incremental ETL pipeline in pure Python. It pulls daily and hourly weather data from the Visual Crossing API, cleans it, loads it into PostgreSQL, and builds dashboard-ready views on top. A Streamlit dashboard shows what each run loaded and **which already-loaded values the API later revised**.
+An incremental ETL pipeline in pure Python. It pulls daily and hourly weather data from the Visual Crossing API(location: Manila, Philippines), cleans it, loads it into PostgreSQL, and builds dashboard-ready views on top. A Streamlit dashboard shows what each run loaded and **which already-loaded values the API later revised**.
 
 Each run asks the API only for the days it still needs, and only inserts or updates rows whose values actually changed.
 
@@ -44,7 +44,7 @@ A "revision" means the API returned a different number for a day or hour that wa
 ## Project structure
 
 ```
-visualcrossing_api_etl/           # repository root
+manila-weather-api-etl/           # repository root
   ├── pipeline.py                 # Orchestrates: extract -> transform -> load -> gold
   ├── extract_json.py             # Calls the API (one request per day), saves raw JSON (bronze)
   ├── transform_data.py           # Cleans and reshapes the data, writes parquet (silver)
@@ -82,7 +82,7 @@ visualcrossing_api_etl/           # repository root
 
 ```bash
 git clone <your-repo-url>
-cd visualcrossing_api_etl
+cd manila-weather-api-etl
 
 python -m venv .venv
 .venv\Scripts\activate            # Windows. On Linux/macOS: source .venv/bin/activate
@@ -109,7 +109,7 @@ The `requirements.txt` lists packages without versions. Once everything works fo
 
 ## Running
 
-Run everything from the `visualcrossing_api_etl` folder, so the `.env` file is found.
+Run everything from the `manila-weather-api-etl` folder, so the `.env` file is found.
 
 ```bash
 python pipeline.py              # full run: extract, transform, load, gold
